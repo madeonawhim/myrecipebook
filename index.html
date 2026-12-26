@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nom Nom Nom 😋 · Val’s recipe drawer</title>
+<title>Nom Nom Nom 😋 · vaL’s recipe drawer</title>
 <meta name="theme-color" content="#FFF6EC">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍪</text></svg>">
@@ -39,9 +39,10 @@ a{color:inherit}
 
 .wrap{max-width:720px;margin:0 auto;padding:22px 18px 120px}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
-.sitebar{max-width:720px;margin:0 auto;padding:16px 18px 0}
-.sitebar a{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.15rem;text-decoration:none;white-space:nowrap}
-.sitebar + .wrap,.sitebar + .spinpage{padding-top:14px}
+.hdr{padding-bottom:0}
+.hdr + .wrap,.hdr + .spinpage{padding-top:4px}
+.hdr + .gate{margin-top:4vh}
+.top h1 a{color:inherit;text-decoration:none}
 .top > div{min-width:0}
 .top h1{font-size:clamp(1.5rem,7.4vw,2rem);white-space:nowrap}
 .sub{color:var(--muted);font-size:.92rem;margin-top:4px}
@@ -119,7 +120,7 @@ a{color:inherit}
   box-shadow:var(--shadow);font-weight:800;font-size:.9rem
 }
 .favpill.on{background:var(--blush);color:var(--accent);border-color:transparent}
-.detail h1{font-size:2.1rem;margin-bottom:4px}
+.detail h1{font-size:1.6rem;margin-bottom:4px}
 .lastmade{color:var(--muted);font-size:.92rem;margin-top:10px}
 .gallery{display:flex;gap:10px;overflow-x:auto;margin:16px 0 4px}
 .gallery img{height:240px;max-width:85vw;width:auto;border-radius:24px;display:block;background:var(--line)}
@@ -173,12 +174,12 @@ a{color:inherit}
 .row2{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .row2.field{grid-template-columns:1fr 1fr}
 .fielderr{color:var(--danger);font-size:.9rem;margin-top:5px}
-.form h1{font-size:1.9rem;margin-bottom:20px}
+.form h1{font-size:1.5rem;margin-bottom:20px}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pick button{border:1.5px dashed var(--line);background:none;border-radius:999px;padding:3px 11px;font-size:.85rem;color:var(--muted)}
 
 .gate{max-width:380px;margin:10vh auto 0;padding:0 18px}
-.gate h1{font-size:2.2rem;margin:18px 0 6px}
+.gate h1{font-size:1.5rem;margin:18px 0 6px}
 .gate p.lead{color:var(--muted);margin:0 0 22px}
 .gate .note{color:var(--muted);font-size:.88rem;margin:14px 0 0;text-align:center}
 .foot{text-align:center;margin:26px 0 0;font-size:.78rem}
@@ -198,7 +199,7 @@ a{color:inherit}
 }
 
 .spinpage{max-width:520px;margin:0 auto;padding:22px 18px 80px;text-align:center}
-.spinpage h1{font-size:2rem;margin:16px 0 4px}
+.spinpage h1{font-size:1.5rem;margin:16px 0 4px}
 .spinpage .lead{color:var(--muted);margin:0 0 6px}
 .spinpage .lbl{text-align:left;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:16px 0 0}
 .spinpage .chips.wrapchips{justify-content:flex-start}
@@ -238,7 +239,7 @@ const HARDCODED_API_URL = "https://script.google.com/macros/s/AKfycbw_vCBr95N3ob
 /* ---------- storage ---------- */
 const LS = { url: "rb_url", name: "rb_name", cache: "rb_cache", owner: "rb_owner", theme: "rb_theme" };
 const SITE = "Nom Nom Nom \uD83D\uDE0B";
-const TAGLINE = "Val’s recipe drawer";
+const TAGLINE = "vaL’s recipe drawer";
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -340,7 +341,21 @@ function applyTheme() {
   const cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute("content", dark ? "dark" : "light");
   const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", dark ? "#1F1714" : "#FFF6EC");
 }
-function toggleTheme() { store.set(LS.theme, store.get(LS.theme) === "dark" ? "light" : "dark"); applyTheme(); route(); }
+function toggleTheme() {
+  store.set(LS.theme, store.get(LS.theme) === "dark" ? "light" : "dark");
+  applyTheme();
+  const dark = store.get(LS.theme) === "dark";
+  document.querySelectorAll(".themebtn").forEach(b => { b.textContent = dark ? "\u2600" : "\u263E"; b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode"); });
+}
+function siteHeader(subText, subId) {
+  const dark = store.get(LS.theme) === "dark";
+  return el("div", { class: "top" },
+    el("div", null,
+      el("h1", null, el("a", { href: "#/" }, SITE)),
+      el("div", { class: "sub", id: subId || null }, subText)),
+    el("button", { class: "backc themebtn", type: "button", onclick: toggleTheme,
+      "aria-label": dark ? "Switch to light mode" : "Switch to dark mode" }, dark ? "\u2600" : "\u263E"));
+}
 function isOwner() { return !!store.get(LS.owner); }
 function me() { return store.get(LS.name) || ""; }
 function isFav(r) { const m = me().toLowerCase(); return !!m && r.favs.some(n => n.toLowerCase() === m); }
@@ -497,7 +512,7 @@ function show(node, name) {
   const same = currentView === name;
   const y = same ? window.scrollY : 0;
   currentView = name;
-  const bar = name === "list" || name === "gate" ? null : el("div", { class: "sitebar" }, el("a", { href: "#/" }, SITE));
+  const bar = name === "list" || name === "gate" ? null : el("div", { class: "wrap hdr" }, siteHeader(TAGLINE));
   $app.replaceChildren(...(bar ? [bar, node] : [node]));
   window.scrollTo(0, y);
 }
@@ -535,12 +550,7 @@ function viewList() {
     oninput: ev => { S.q = ev.target.value; paintList(); } });
   const owner = isOwner();
   return el("div", { class: "wrap" },
-    el("div", { class: "top" },
-      el("div", null, el("h1", null, SITE), el("div", { class: "sub", id: "count" })),
-      el("button", { class: "backc", type: "button", onclick: toggleTheme,
-        "aria-label": store.get(LS.theme) === "dark" ? "Switch to light mode" : "Switch to dark mode" },
-        store.get(LS.theme) === "dark" ? "\u2600" : "\u263E")
-    ),
+    siteHeader(TAGLINE, "count"),
     q,
     el("div", { class: "chips", id: "chips" }),
     el("a", { class: "spinbar", href: "#/spin" }, el("span", null, "Not sure what to cook?"), el("span", { class: "spinbtn" }, "Spin")),
@@ -722,7 +732,7 @@ function viewDetail(id) {
       el("a", { href: photoUrl(pid, 2000), target: "_blank", rel: "noopener" }, el("img", { src: photoUrl(pid, 900), alt: "Photo of " + r.title, loading: "lazy" })))),
     el("h1", null, r.title),
     r.tags.length > 0 && el("div", { class: "tags", style: "margin-top:8px" }, r.tags.map(t => el("span", { class: "tag", style: "--h:" + hue(t) }, t))),
-    n > 0 && el("div", { class: "lastmade" }, "Last made " + fmtDate(r.prepared[n - 1]) + " · made " + (n === 1 ? "once" : n + " times")),
+    n > 0 && el("div", { class: "lastmade" }, "Last made on " + fmtDate(r.prepared[n - 1]) + " · made " + (n === 1 ? "once" : n + " times")),
     stats.length > 0 && el("div", { class: "stats" }, stats),
     el("section", { class: "card2" }, el("h2", null, "Ingredients"),
       r.ingredients.length ? ing : el("p", { class: "hint" }, "No ingredients listed.")),
