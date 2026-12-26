@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nom Nom Nom · Val’s recipe drawer</title>
 <meta name="theme-color" content="#FFF6EC">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍪</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +17,11 @@
   --peach:#FFE2D1; --butter:#FFF0BF; --sage:#DDECD8; --blush:#FBDCE0; --sky:#DCEBF6;
   --chip-s:70%; --chip-bg-l:90%; --chip-fg-l:28%; --shadow:0 2px 12px rgba(120,70,40,.08);
 }
-@media (prefers-color-scheme: dark){
-  :root{
+:root[data-theme="dark"]{
     --bg:#1F1714; --surface:#2A201C; --ink:#F7EBE3; --muted:#BFA99E; --line:#3B2D27; --soft:#33261F;
     --accent:#E7765C; --accent-ink:#2A1510; --danger:#EE8A78;
     --peach:#4A2E24; --butter:#4A4026; --sage:#2F3D2D; --blush:#4A2B30; --sky:#2A3A47;
     --chip-s:28%; --chip-bg-l:26%; --chip-fg-l:86%; --shadow:0 2px 12px rgba(0,0,0,.3);
-  }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
