@@ -177,6 +177,8 @@ a{color:inherit}
 .gate h1{font-size:2.2rem;margin:18px 0 6px}
 .gate p.lead{color:var(--muted);margin:0 0 22px}
 .gate .note{color:var(--muted);font-size:.88rem;margin:14px 0 0;text-align:center}
+.foot{text-align:center;margin:26px 0 0;font-size:.78rem}
+.foot a{color:var(--muted);opacity:.55;text-decoration:none}
 .err{color:var(--danger);min-height:1.4em;margin:6px 0 10px}
 
 .banner{
@@ -230,7 +232,7 @@ const HARDCODED_API_URL = "https://script.google.com/macros/s/AKfycbw_vCBr95N3ob
 "use strict";
 
 /* ---------- storage ---------- */
-const LS = { url: "rb_url", name: "rb_name", cache: "rb_cache", owner: "rb_owner" };
+const LS = { url: "rb_url", name: "rb_name", cache: "rb_cache", owner: "rb_owner", theme: "rb_theme" };
 const SITE = "Nom Nom Nom";
 const TAGLINE = "Val’s recipe drawer";
 const store = {
@@ -328,6 +330,13 @@ function parseNames(s) {
   });
   return out;
 }
+function applyTheme() {
+  const dark = store.get(LS.theme) === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  const cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute("content", dark ? "dark" : "light");
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", dark ? "#1F1714" : "#FFF6EC");
+}
+function toggleTheme() { store.set(LS.theme, store.get(LS.theme) === "dark" ? "light" : "dark"); applyTheme(); route(); }
 function isOwner() { return !!store.get(LS.owner); }
 function me() { return store.get(LS.name) || ""; }
 function isFav(r) { const m = me().toLowerCase(); return !!m && r.favs.some(n => n.toLowerCase() === m); }
@@ -523,15 +532,18 @@ function viewList() {
   return el("div", { class: "wrap" },
     el("div", { class: "top" },
       el("div", null, el("h1", null, SITE), el("div", { class: "sub", id: "count" })),
-      owner
-        ? el("button", { class: "pill", type: "button", onclick: () => { ownerLogout(); route(); } }, "Log out")
-        : el("a", { class: "pill", href: "#/owner" }, "Owner login")
+      el("button", { class: "backc", type: "button", onclick: toggleTheme,
+        "aria-label": store.get(LS.theme) === "dark" ? "Switch to light mode" : "Switch to dark mode" },
+        store.get(LS.theme) === "dark" ? "\u2600" : "\u263E")
     ),
     q,
     el("div", { class: "chips", id: "chips" }),
     el("a", { class: "spinbar", href: "#/spin" }, el("span", null, "Not sure what to cook?"), el("span", { class: "spinbtn" }, "Spin")),
     el("div", { id: "status" }),
     el("div", { class: "listcard", id: "grid" }),
+    el("p", { class: "foot" }, owner
+      ? el("a", { href: "#/", onclick: ev => { ev.preventDefault(); ownerLogout(); route(); } }, "Leave the kitchen")
+      : el("a", { href: "#/owner" }, "Kitchen door")),
     owner && el("a", { class: "fab", href: "#/new" }, "+ Add recipe")
   );
 }
@@ -915,8 +927,8 @@ function viewOwner() {
     }
   },
     back,
-    el("h1", null, "Owner login"),
-    el("p", { class: "lead" }, "Only the owner can add or change recipes."),
+    el("h1", null, "Kitchen door"),
+    el("p", { class: "lead" }, "Just for Val."),
     pw, err, btn,
     el("p", { class: "note" }, "You stay logged in on this device until you log out.")
   );
@@ -1089,6 +1101,7 @@ window.addEventListener("hashchange", route);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && Date.now() - S.lastLoad > 60000 && currentView !== "form") load(true);
 });
+applyTheme();
 route();
 if (apiUrl()) load(true);
 })();
