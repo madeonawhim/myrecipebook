@@ -39,7 +39,8 @@ a{color:inherit}
 
 .wrap{max-width:720px;margin:0 auto;padding:22px 18px 120px}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
-.top h1{font-size:2rem}
+.top > div{min-width:0}
+.top h1{font-size:clamp(1.5rem,7.4vw,2rem);white-space:nowrap}
 .sub{color:var(--muted);font-size:.92rem;margin-top:4px}
 .pill{
   flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;
@@ -1037,8 +1038,7 @@ function viewSpin() {
       bits.length > 0 && el("div", { class: "rmeta", style: "--h:" + (r.tags[0] ? hue(r.tags[0]) : 20) }, el("i", { class: "dot" }), bits.join(" · ")),
       sp.note && el("p", { class: "relax" }, sp.note),
       el("div", { class: "btnrow tight" },
-        el("a", { class: "btn primary", href: "#/r/" + encodeURIComponent(r.id) }, "Open recipe"),
-        el("button", { class: "btn", type: "button", onclick: doSpin }, "Spin again"))));
+        el("a", { class: "btn primary", href: "#/r/" + encodeURIComponent(r.id) }, "Open recipe"))));
   }
   function doSpin() {
     if (S.spinBusy) return;
