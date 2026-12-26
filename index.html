@@ -3,168 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Recipe Book</title>
-<meta name="theme-color" content="#2E6B4F">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
+<title>Nom Nom Nom · Val’s recipe drawer</title>
+<meta name="theme-color" content="#FFF6EC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍪</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F6F4; --surface:#FFFFFF; --ink:#18211C; --muted:#62716A; --line:#DCE4DF;
-  --accent:#2E6B4F; --accent-ink:#FFFFFF; --star:#D9A800; --danger:#B3402F;
-  --chip-bg-l:91%; --chip-fg-l:24%; --spine-l:42%;
+  --bg:#FFF6EC; --surface:#FFFFFF; --ink:#3A2A25; --muted:#7A655C; --line:#F0DFCF; --soft:#F6E9DC;
+  --accent:#C8472E; --accent-ink:#FFFFFF; --danger:#B3402F;
+  --peach:#FFE2D1; --butter:#FFF0BF; --sage:#DDECD8; --blush:#FBDCE0; --sky:#DCEBF6;
+  --chip-s:70%; --chip-bg-l:90%; --chip-fg-l:28%; --shadow:0 2px 12px rgba(120,70,40,.08);
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#121714; --surface:#1B231E; --ink:#E8EEEA; --muted:#93A39A; --line:#2B362F;
-    --accent:#5FB38B; --accent-ink:#0E1A13; --star:#E6C65C; --danger:#E3786A;
-    --chip-bg-l:22%; --chip-fg-l:86%; --spine-l:58%;
+    --bg:#1F1714; --surface:#2A201C; --ink:#F7EBE3; --muted:#BFA99E; --line:#3B2D27; --soft:#33261F;
+    --accent:#E7765C; --accent-ink:#2A1510; --danger:#EE8A78;
+    --peach:#4A2E24; --butter:#4A4026; --sage:#2F3D2D; --blush:#4A2B30; --sky:#2A3A47;
+    --chip-s:28%; --chip-bg-l:26%; --chip-fg-l:86%; --shadow:0 2px 12px rgba(0,0,0,.3);
   }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font:16px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
-button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 a{color:inherit}
+[hidden]{display:none !important}
 
-.wrap{max-width:960px;margin:0 auto;padding:20px 16px 120px}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-.top h1{font-size:2.2rem}
+.wrap{max-width:720px;margin:0 auto;padding:22px 18px 120px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top h1{font-size:2rem}
 .sub{color:var(--muted);font-size:.92rem;margin-top:4px}
-.actions{display:flex;gap:2px}
-.linkbtn{background:none;border:0;color:var(--muted);padding:8px;text-decoration:underline;font-size:.92rem}
+.pill{
+  flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:var(--shadow)
+}
 
 .input,.textarea{
-  width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;
+  width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:16px;
   background:var(--surface);color:var(--ink);
 }
+.input.search{height:52px;border-radius:999px;padding:0 22px;-webkit-appearance:none;appearance:none;box-shadow:var(--shadow)}
 .textarea{resize:vertical;line-height:1.5}
 .input::placeholder,.textarea::placeholder{color:var(--muted)}
 
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.92rem}
+.chips.wrapchips{flex-wrap:wrap;overflow:visible;padding:8px 0 0}
+.chip{
+  flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;
+  font-size:.92rem;font-weight:700
+}
+.chip[style*="--h"]{background:hsl(var(--h,20) var(--chip-s) var(--chip-bg-l));color:hsl(var(--h,20) 40% var(--chip-fg-l));border-color:transparent}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-.grid{display:grid;gap:12px;grid-template-columns:1fr}
-@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-@media (min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
-
-.card{
-  position:relative;display:block;text-decoration:none;color:inherit;overflow:hidden;
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px 22px;
+.spinbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px;
+  background:var(--peach);border-radius:999px;padding:7px 7px 7px 20px;text-decoration:none;font-weight:700;font-size:.95rem
 }
-.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:hsl(var(--h,150) 38% var(--spine-l))}
-.card:hover{border-color:var(--muted)}
-.card h3{font-size:1.25rem;margin-bottom:6px;padding-right:22px}
-.card .star{position:absolute;right:14px;top:14px;color:var(--star)}
-.meta{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--muted);font-size:.9rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.spinbtn{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:8px 20px;font-weight:800}
+
+.listcard{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:6px 20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--soft);text-decoration:none;color:inherit}
+.row:last-child{border-bottom:0}
+.rowtxt{flex:1;min-width:0}
+.rtitle{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.12rem;line-height:1.25;overflow-wrap:anywhere}
+.rmeta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.86rem;margin-top:3px}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:hsl(var(--h,20) 65% 60%)}
+.thumb{flex:none;width:52px;height:52px;border-radius:14px;object-fit:cover;background:var(--line)}
+.heart{flex:none;color:var(--accent);font-size:1.15rem}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{
-  background:hsl(var(--h,150) 40% var(--chip-bg-l));color:hsl(var(--h,150) 45% var(--chip-fg-l));
-  border-radius:999px;padding:2px 10px;font-size:.82rem
+  background:hsl(var(--h,20) var(--chip-s) var(--chip-bg-l));color:hsl(var(--h,20) 40% var(--chip-fg-l));
+  border-radius:999px;padding:3px 12px;font-size:.84rem;font-weight:700
 }
 
 .fab{
-  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));
-  background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:14px 22px;
-  font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+  background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:14px 24px;
+  font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(120,40,20,.3)
 }
 
 .btn{
-  border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 16px;font-weight:500
+  border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 20px;font-weight:700;
+  text-decoration:none;display:inline-block;text-align:center
 }
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.danger{color:var(--danger);border-color:var(--danger)}
 .btn.wide{width:100%}
 .btn:disabled{opacity:.6;cursor:default}
-[hidden]{display:none !important}
 .btnrow.tight{margin-top:12px}
-.delpanel{margin-top:20px;max-width:380px}
-.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.delpanel{margin-top:16px;max-width:380px}
 
-.back{background:none;border:0;padding:8px 0;margin-bottom:8px;color:var(--muted);text-decoration:none;display:inline-block}
-.detail h1{font-size:2.1rem;margin-bottom:10px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--muted);margin-bottom:6px;align-items:center}
-.stepper{display:inline-flex;align-items:center;gap:8px}
-.stepper button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.1rem;line-height:1}
-.stepper b{min-width:1.5em;text-align:center;color:var(--ink)}
-.cols{display:grid;gap:28px;margin-top:22px}
-@media (min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}}
-.cols h2{font-size:1.35rem;margin-bottom:10px}
-.subhead{font-size:1.1rem;margin:20px 0 8px}
-.ingbox > div:first-child > .subhead,.cols section > div > div:first-child > .subhead{margin-top:0}
-.ing{padding-left:1.5em;margin:0}
-.ing li{padding:8px 0 8px 4px;border-bottom:1px solid var(--line)}
-.steps{padding-left:1.3em;margin:0}
-.steps li{margin-bottom:14px;line-height:1.65;padding-left:4px}
-.notes{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--star);border-radius:8px;padding:12px 14px;margin-top:22px;white-space:pre-wrap}
-.credit{color:var(--muted);font-size:.88rem;margin-top:22px}
+.back{background:none;border:0;padding:8px 0;margin-bottom:8px;color:var(--muted);text-decoration:none;display:inline-block;font-weight:700}
+.backc{
+  flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.2rem
+}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.favpill{
+  min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  box-shadow:var(--shadow);font-weight:800;font-size:.9rem
+}
+.favpill.on{background:var(--blush);color:var(--accent);border-color:transparent}
+.detail h1{font-size:2.1rem;margin-bottom:4px}
+.lastmade{color:var(--muted);font-size:.92rem;margin-top:10px}
+.gallery{display:flex;gap:10px;overflow-x:auto;margin:16px 0 4px}
+.gallery img{height:240px;max-width:85vw;width:auto;border-radius:24px;display:block;background:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:18px 0 6px}
+.stat{border-radius:20px;padding:12px 14px;background:var(--peach)}
+.stat:nth-child(2){background:var(--butter)}
+.stat:nth-child(3){background:var(--sage)}
+.stat small{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;font-weight:800;color:var(--muted)}
+.stat b{display:block;font-size:1.1rem;font-weight:800;margin-top:2px}
+.stat .unit{font-size:.8rem;color:var(--muted);font-weight:600}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:2px}
+.stepper button{width:30px;height:30px;border-radius:50%;border:0;background:var(--surface);font-size:1.1rem;line-height:1;font-weight:800}
+.stepper button:disabled{opacity:.4}
+.stepper b{min-width:1.6em;text-align:center;margin:0}
+.card2{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;margin-top:14px}
+.card2 h2{font-size:1.35rem;margin-bottom:8px}
+.subhead{font-family:"Nunito",system-ui,sans-serif;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:18px 0 4px}
+.card2 .subhead:first-of-type,.ingbox > div:first-child > .subhead{margin-top:6px}
+.ing,.steps{list-style:none;margin:0;padding:0;counter-reset:n}
+.ing li,.steps li{
+  counter-increment:n;display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--soft)
+}
+.ing li:last-child,.steps li:last-child{border-bottom:0}
+.ing li::before,.steps li::before{
+  content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--peach);color:var(--accent);
+  font-weight:800;font-size:.8rem;display:grid;place-items:center;margin-top:1px
+}
+.steps li{line-height:1.6}
+.notes{background:var(--butter);border-radius:22px;padding:14px 18px;margin-top:14px;white-space:pre-wrap}
+.notes b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.05rem;margin-bottom:4px}
+.credit{color:var(--muted);font-size:.86rem;margin:14px 4px 0}
+.links{list-style:none;padding:0;margin:0}
+.links li{margin-bottom:6px;overflow-wrap:anywhere}
+.links a{color:var(--accent);font-weight:700}
+.dates{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.dates li{background:var(--soft);border-radius:999px;padding:3px 13px;font-size:.9rem}
 
 .field{margin-bottom:18px}
-.field label{display:block;font-weight:600;margin-bottom:6px}
+.field label{display:block;font-weight:800;margin-bottom:6px}
 .hint{color:var(--muted);font-size:.88rem;margin-top:5px}
 .datewrap{display:flex;flex-wrap:wrap;gap:10px}
 .datewrap .input{flex:1;min-width:140px}
 .datechips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.datechip{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;font-size:.9rem}
+.datechip{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;font-size:.9rem}
 .datechip button{border:0;background:none;color:var(--muted);font-size:1.1rem;line-height:1;padding:2px 8px}
-.searchrow{display:flex;gap:10px}
-.searchrow .input{flex:1;min-width:0}
-.searchrow .who{flex:0 0 auto;width:auto;max-width:46%}
-.cardimg{margin:-16px -16px 12px -22px;height:150px;background:var(--line)}
-.cardimg img{width:100%;height:100%;object-fit:cover;display:block}
-.card .star{background:var(--surface);border-radius:999px;padding:0 7px;line-height:1.6;z-index:1}
-.gallery{display:flex;gap:10px;overflow-x:auto;margin:16px 0 4px}
-.gallery img{height:240px;max-width:85vw;width:auto;border-radius:12px;display:block;background:var(--line)}
 .photobox{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.ph{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;background:var(--line)}
+.ph{position:relative;width:84px;height:84px;border-radius:16px;overflow:hidden;background:var(--line)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;line-height:1}
 .phmsg{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:.72rem;text-align:center;padding:2px}
-.links{list-style:none;padding:0;margin:0}
-.links li{margin-bottom:6px;overflow-wrap:anywhere}
-.links a{color:var(--accent)}
-.hist{margin-top:26px}
-.hist h2{font-size:1.35rem;margin-bottom:10px}
-.dates{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.dates li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.92rem}
 .row2{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .row2.field{grid-template-columns:1fr 1fr}
 .fielderr{color:var(--danger);font-size:.9rem;margin-top:5px}
 .form h1{font-size:1.9rem;margin-bottom:20px}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.pick button{border:1px dashed var(--line);background:none;border-radius:999px;padding:3px 10px;font-size:.85rem;color:var(--muted)}
+.pick button{border:1.5px dashed var(--line);background:none;border-radius:999px;padding:3px 11px;font-size:.85rem;color:var(--muted)}
 
-.gate{max-width:380px;margin:12vh auto 0;padding:0 16px}
-.gate h1{font-size:2.4rem;margin-bottom:6px}
+.gate{max-width:380px;margin:10vh auto 0;padding:0 18px}
+.gate h1{font-size:2.2rem;margin:18px 0 6px}
 .gate p.lead{color:var(--muted);margin:0 0 22px}
+.gate .note{color:var(--muted);font-size:.88rem;margin:14px 0 0;text-align:center}
 .err{color:var(--danger);min-height:1.4em;margin:6px 0 10px}
 
 .banner{
   display:flex;gap:10px;align-items:center;justify-content:space-between;
-  border:1px solid var(--danger);color:var(--danger);border-radius:12px;padding:10px 12px;margin:8px 0
+  border:1.5px solid var(--danger);color:var(--danger);border-radius:18px;padding:10px 14px;margin:8px 0
 }
-.banner button{border:1px solid var(--danger);background:none;color:var(--danger);border-radius:8px;padding:5px 12px}
-.empty{text-align:center;color:var(--muted);padding:48px 12px}
-.empty b{display:block;color:var(--ink);font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.3rem;margin-bottom:6px}
+.banner button{border:1px solid var(--danger);background:none;color:var(--danger);border-radius:999px;padding:5px 14px}
+.empty{text-align:center;color:var(--muted);padding:44px 12px}
+.empty b{display:block;color:var(--ink);font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.3rem;margin-bottom:6px}
 .toast{
   position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));
-  background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:10;max-width:90%;text-align:center
+  background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:10;max-width:90%;text-align:center;font-weight:700
 }
+
+.spinpage{max-width:520px;margin:0 auto;padding:22px 18px 80px;text-align:center}
+.spinpage h1{font-size:2rem;margin:16px 0 4px}
+.spinpage .lead{color:var(--muted);margin:0 0 6px}
+.spinpage .lbl{text-align:left;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:16px 0 0}
+.spinpage .chips.wrapchips{justify-content:flex-start}
+.wheelwrap{position:relative;width:220px;height:220px;margin:26px auto 22px}
+.wheel{width:100%;height:100%;will-change:transform}
+.wheel svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 12px rgba(120,70,40,.2))}
+.wheel path{stroke:var(--surface)}
+.pointer{
+  position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:0;height:0;z-index:2;
+  border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid var(--accent)
+}
+.spingo{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;
+  border:4px solid var(--surface);background:var(--accent);color:var(--accent-ink);font-weight:800;letter-spacing:.06em;
+  z-index:2;box-shadow:0 4px 12px rgba(120,40,20,.3)
+}
+.spingo:disabled{opacity:.75}
+.pickcard{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:20px;text-align:left}
+.pickcard small{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:800;color:var(--accent)}
+.pickcard h2{font-size:1.6rem;margin:4px 0 6px}
+.pickcard .rmeta{margin:0 0 4px}
+.pickcard .relax{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+
+@media (prefers-reduced-motion: reduce){ .wheel{transition:none !important} }
 </style>
 </head>
 <body>
 <div id="app"></div>
-
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
 // If you leave it empty, people will be asked for it on the sign-in screen instead.
@@ -174,7 +231,9 @@ const HARDCODED_API_URL = "https://script.google.com/macros/s/AKfycbw_vCBr95N3ob
 "use strict";
 
 /* ---------- storage ---------- */
-const LS = { url: "rb_url", name: "rb_name", cache: "rb_cache" };
+const LS = { url: "rb_url", name: "rb_name", cache: "rb_cache", owner: "rb_owner" };
+const SITE = "Nom Nom Nom";
+const TAGLINE = "Val’s recipe drawer";
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -182,7 +241,7 @@ const store = {
 };
 
 /* ---------- state ---------- */
-const S = { recipes: [], loaded: false, loading: false, error: "", q: "", tag: "", who: "", fav: false, scale: {}, lastLoad: 0, gateMsg: "" };
+const S = { recipes: [], loaded: false, loading: false, error: "", q: "", tag: "", fav: false, scale: {}, lastLoad: 0, gateMsg: "", spin: { meal: null, mood: "", pick: "", last: "", note: "", rot: 0 }, spinBusy: false };
 let currentView = "";
 let toastTimer = null;
 
@@ -270,6 +329,7 @@ function parseNames(s) {
   });
   return out;
 }
+function isOwner() { return !!store.get(LS.owner); }
 function me() { return store.get(LS.name) || ""; }
 function isFav(r) { const m = me().toLowerCase(); return !!m && r.favs.some(n => n.toLowerCase() === m); }
 function parseDates(s) {
@@ -303,7 +363,9 @@ function norm(r) {
     updated: String(r.updated || ""),
     prepared: parseDates(r.prepared),
     photos: parsePhotos(r.photos),
-    basedOn: lines(r.basedOn)
+    basedOn: lines(r.basedOn),
+    meal: parseTags(r.meal),
+    mood: parseTags(r.mood)
   };
 }
 function toPayload(r) {
@@ -311,7 +373,8 @@ function toPayload(r) {
     id: r.id, title: r.title, tags: r.tags.join(", "),
     servings: r.servings ? r.servings + (r.unit ? " " + r.unit : "") : "", prepMin: r.prep || "", cookMin: r.cook || "",
     ingredients: r.ingredients.join("\n"), steps: r.steps.join("\n"),
-    notes: r.notes, addedBy: r.addedBy, prepared: (r.prepared || []).join(", "), photos: (r.photos || []).join(","), basedOn: (r.basedOn || []).join("\n")
+    notes: r.notes, addedBy: r.addedBy, prepared: (r.prepared || []).join(", "), photos: (r.photos || []).join(","), basedOn: (r.basedOn || []).join("\n"),
+    meal: (r.meal || []).join(", "), mood: (r.mood || []).join(", ")
   };
 }
 function errMsg(e) {
@@ -319,6 +382,7 @@ function errMsg(e) {
   if (m === "missing_title") return "Add a title first.";
   if (m === "missing_name") return "Enter your name.";
   if (m === "not_found") return "That recipe no longer exists. Reload the page.";
+  if (m === "not_owner") return "Please log in as the owner to do that.";
   if (m === "wrong_passcode") return "That passcode is wrong.";
   if (m === "bad_response") return "The script answered, but not with recipe data. Check that access is set to Anyone and the URL ends in /exec.";
   return "Couldn’t reach the recipe sheet (" + (m || "unknown error") + "). Check your connection and try again.";
@@ -381,11 +445,11 @@ async function api(action, payload) {
   const res = await fetch(apiUrl(), {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+    body: JSON.stringify(Object.assign({ action: action, passcode: store.get(LS.owner) || "" }, payload || {}))
   });
   let data;
   try { data = await res.json(); } catch (e) { throw new Error("bad_response"); }
-  if (!data.ok) throw new Error(data.error || "error");
+  if (!data.ok) { if (data.error === "not_owner") store.del(LS.owner); throw new Error(data.error || "error"); }
   return data;
 }
 function setRecipes(list) {
@@ -406,7 +470,8 @@ async function load(silent) {
   }
   S.loading = false;
   if (currentView === "list") paintList();
-  else if (currentView !== "form") route();
+  else if (currentView === "spin") { if (!S.spinBusy) route(); }
+  else if (currentView !== "form" && currentView !== "owner") route();
 }
 function signOut(msg) {
   store.del(LS.name); store.del(LS.cache);
@@ -429,7 +494,7 @@ function viewGate() {
   const url = el("input", { class: "input", type: "url", placeholder: "https://script.google.com/macros/s/…/exec", value: store.get(LS.url) || "", autocomplete: "off", "aria-label": "Web app URL" });
   const err = el("p", { class: "err", role: "alert" }, S.gateMsg);
   S.gateMsg = "";
-  const btn = el("button", { class: "btn primary wide", type: "submit" }, "Open My Recipe Book");
+  const btn = el("button", { class: "btn primary wide", type: "submit" }, "Open " + SITE);
   const form = el("form", {
     class: "gate",
     onsubmit: async ev => {
@@ -442,30 +507,34 @@ function viewGate() {
       await load(false);
     }
   },
-    el("h1", null, "My Recipe Book"),
-    el("p", { class: "lead" }, "Shared recipes for the family."),
+    el("h1", null, SITE),
+    el("p", { class: "lead" }, TAGLINE + "."),
     needUrl && el("div", { class: "field" }, url),
     err, btn
   );
   return form;
 }
 
+function ownerLogout() { store.del(LS.owner); toast("Logged out"); }
+
 function viewList() {
-  const q = el("input", { class: "input", type: "search", placeholder: "Search recipes", value: S.q, "aria-label": "Search recipes",
+  const q = el("input", { class: "input search", type: "search", placeholder: "Search recipes or ingredients", value: S.q, "aria-label": "Search recipes",
     oninput: ev => { S.q = ev.target.value; paintList(); } });
-  const who = el("select", { class: "input who", id: "who", "aria-label": "Filter by who added the recipe",
-    onchange: ev => { S.who = ev.target.value; paintList(); } });
-  const wrap = el("div", { class: "wrap" },
+  const owner = isOwner();
+  return el("div", { class: "wrap" },
     el("div", { class: "top" },
-      el("div", null, el("h1", null, "My Recipe Book"), el("div", { class: "sub", id: "count" }))
+      el("div", null, el("h1", null, SITE), el("div", { class: "sub", id: "count" })),
+      owner
+        ? el("button", { class: "pill", type: "button", onclick: () => { ownerLogout(); route(); } }, "Log out")
+        : el("a", { class: "pill", href: "#/owner" }, "Owner login")
     ),
-    el("div", { class: "searchrow" }, q, who),
+    q,
     el("div", { class: "chips", id: "chips" }),
+    el("a", { class: "spinbar", href: "#/spin" }, el("span", null, "Not sure what to cook?"), el("span", { class: "spinbtn" }, "Spin")),
     el("div", { id: "status" }),
-    el("div", { class: "grid", id: "grid" }),
-    el("a", { class: "fab", href: "#/new" }, "Add recipe")
+    el("div", { class: "listcard", id: "grid" }),
+    owner && el("a", { class: "fab", href: "#/new" }, "+ Add recipe")
   );
-  return wrap;
 }
 
 function paintList() {
@@ -475,7 +544,6 @@ function paintList() {
   const count = document.getElementById("count");
   if (!chips || !grid) return;
 
-  // tag counts
   const counts = new Map();
   S.recipes.forEach(r => r.tags.forEach(t => { const k = t.toLowerCase(); counts.set(k, (counts.get(k) || { name: t, n: 0 })); counts.get(k).n++; }));
   const tagList = [...counts.entries()].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
@@ -483,62 +551,46 @@ function paintList() {
   const hasFav = S.recipes.some(isFav);
   if (S.fav && !hasFav) S.fav = false;
 
-  // people who added recipes
-  const names = new Map();
-  S.recipes.forEach(r => {
-    const n = r.addedBy.trim(); if (!n) return;
-    const k = n.toLowerCase();
-    if (!names.has(k)) names.set(k, { name: n, n: 0 });
-    names.get(k).n++;
-  });
-  if (S.who && !names.has(S.who)) S.who = "";
-  const sel = document.getElementById("who");
-  if (sel) {
-    sel.hidden = names.size < 2;
-    sel.replaceChildren(el("option", { value: "" }, "Added by: anyone"),
-      ...[...names.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([k, v]) => el("option", { value: k }, v.name + " (" + v.n + ")")));
-    sel.value = S.who;
-  }
-
-  const chipBtn = (label, pressed, fn) => el("button", { class: "chip", type: "button", "aria-pressed": String(pressed), onclick: fn }, label);
+  const chipBtn = (label, pressed, fn, h) => el("button", { class: "chip", type: "button", "aria-pressed": String(pressed), style: h == null ? "" : "--h:" + h, onclick: fn }, label);
   chips.replaceChildren(
     chipBtn("All", !S.tag && !S.fav, () => { S.tag = ""; S.fav = false; paintList(); }),
-    ...(hasFav ? [chipBtn("★ My favorites", S.fav, () => { S.fav = !S.fav; S.tag = ""; paintList(); })] : []),
-    ...tagList.map(([k, v]) => chipBtn(v.name, S.tag === k, () => { S.tag = S.tag === k ? "" : k; S.fav = false; paintList(); }))
+    ...(hasFav ? [chipBtn("♥ My favorites", S.fav, () => { S.fav = !S.fav; S.tag = ""; paintList(); }, 8)] : []),
+    ...tagList.map(([k, v]) => chipBtn(v.name, S.tag === k, () => { S.tag = S.tag === k ? "" : k; S.fav = false; paintList(); }, hue(v.name)))
   );
 
   const needle = S.q.trim().toLowerCase();
   const items = S.recipes.filter(r => {
     if (S.fav && !isFav(r)) return false;
-    if (S.who && r.addedBy.trim().toLowerCase() !== S.who) return false;
     if (S.tag && !r.tags.some(t => t.toLowerCase() === S.tag)) return false;
     if (!needle) return true;
     return (r.title + " " + r.tags.join(" ") + " " + r.ingredients.join(" ")).toLowerCase().includes(needle);
   }).sort((a, b) => a.title.localeCompare(b.title));
 
-  count.textContent = S.loading && S.loaded ? "Updating…" : S.recipes.length + (S.recipes.length === 1 ? " recipe" : " recipes");
+  count.textContent = TAGLINE + " · " + (S.loading && S.loaded ? "updating…" : S.recipes.length + (S.recipes.length === 1 ? " recipe" : " recipes"));
 
   const st = [];
   if (S.error) st.push(el("div", { class: "banner", role: "alert" }, el("span", null, S.error), el("button", { type: "button", onclick: () => load(false) }, "Retry")));
   if (S.loading && !S.loaded) st.push(el("div", { class: "empty" }, "Loading recipes…"));
-  else if (!S.recipes.length > 0 && !S.error) st.push(el("div", { class: "empty" }, el("b", null, "No recipes yet"), "Tap Add recipe to save your first one."));
-  else if (!items.length > 0 && S.recipes.length) st.push(el("div", { class: "empty" }, el("b", null, "Nothing matches"), "Try a different search or clear the filter."));
+  else if (S.recipes.length === 0 && !S.error) st.push(el("div", { class: "empty" }, el("b", null, "No recipes yet"), isOwner() ? "Tap Add recipe to save the first one." : "Nothing in the drawer yet."));
+  else if (items.length === 0 && S.recipes.length > 0) st.push(el("div", { class: "empty" }, el("b", null, "Nothing matches"), "Try a different search or clear the filter."));
   status.replaceChildren(...st);
 
+  grid.hidden = items.length === 0;
   grid.replaceChildren(...items.map(card));
 }
 
 function card(r) {
-  const meta = [];
   const total = r.prep + r.cook;
-  if (total) meta.push(el("span", null, fmtMin(total)));
-  if (r.servings) meta.push(el("span", null, r.unit ? "Makes " + r.servings + " " + r.unit : "Serves " + r.servings));
-  return el("a", { class: "card", href: "#/r/" + encodeURIComponent(r.id), style: r.tags[0] ? "--h:" + hue(r.tags[0]) : "" },
-    r.photos.length > 0 && el("div", { class: "cardimg" }, el("img", { src: photoUrl(r.photos[0], 480), alt: "", loading: "lazy", onerror: ev => { const p = ev.target.parentNode; if (p) p.remove(); } })),
-    isFav(r) && el("span", { class: "star", "aria-label": "In your favorites" }, "★"),
-    el("h3", null, r.title),
-    meta.length > 0 && el("div", { class: "meta" }, meta),
-    r.tags.length > 0 && el("div", { class: "tags" }, r.tags.map(t => el("span", { class: "tag", style: "--h:" + hue(t) }, t)))
+  const bits = [];
+  if (r.tags[0]) bits.push(r.tags[0]);
+  if (total) bits.push(fmtMin(total));
+  if (r.servings) bits.push(r.unit ? "makes " + r.servings + " " + r.unit : "serves " + r.servings);
+  return el("a", { class: "row", href: "#/r/" + encodeURIComponent(r.id), style: r.tags[0] ? "--h:" + hue(r.tags[0]) : "" },
+    el("div", { class: "rowtxt" },
+      el("div", { class: "rtitle" }, r.title),
+      bits.length > 0 && el("div", { class: "rmeta" }, el("i", { class: "dot" }), bits.join(" · "))),
+    r.photos.length > 0 && el("img", { class: "thumb", src: photoUrl(r.photos[0], 160), alt: "", loading: "lazy", onerror: ev => ev.target.remove() }),
+    isFav(r) && el("span", { class: "heart", "aria-label": "In your favorites" }, "♥")
   );
 }
 
@@ -554,6 +606,7 @@ function viewMissing() {
 function viewDetail(id) {
   const r = S.recipes.find(x => x.id === id);
   if (!r) return viewMissing();
+  const owner = isOwner();
   const base = r.servings;
   let cur = S.scale[id] || base;
 
@@ -567,13 +620,14 @@ function viewDetail(id) {
     minus.disabled = cur <= 1;
     ing.replaceChildren(...groupLines(r.ingredients).map(g => el("div", null,
       g.title && el("h3", { class: "subhead" }, g.title),
-      g.items.length ? el("ol", { class: "ing" }, g.items.map(x => el("li", null, scaleLine(x, f)))) : null)));
+      g.items.length ? el("ol", { class: "ing" }, g.items.map(x => el("li", null, el("span", null, scaleLine(x, f))))) : null)));
   }
   minus.addEventListener("click", () => { if (cur > 1) { cur--; S.scale[id] = cur; paintIng(); } });
   plus.addEventListener("click", () => { cur++; S.scale[id] = cur; paintIng(); });
 
-  const favBtn = el("button", { class: "btn", type: "button" });
-  function paintFav() { favBtn.textContent = isFav(r) ? "★ In my favorites" : "☆ Add to favorites"; }
+  // favorites stay open to everyone (each person under their own name)
+  const favBtn = el("button", { class: "favpill", type: "button" });
+  function paintFav() { const on = isFav(r); favBtn.textContent = on ? "♥ Favorited" : "♡ Favorite"; favBtn.className = "favpill" + (on ? " on" : ""); }
   const favName = el("input", { class: "input", type: "text", maxlength: "40", value: me(), autocomplete: "given-name", placeholder: "Your name", "aria-label": "Your name" });
   const favErr = el("div", { class: "fielderr", role: "alert" });
   const favGo = el("button", { class: "btn primary", type: "submit" }, "Add to favorites");
@@ -606,84 +660,71 @@ function viewDetail(id) {
   favCancel.addEventListener("click", () => { favPanel.hidden = true; favBtn.hidden = false; favErr.textContent = ""; });
   paintFav();
 
-  const todayISO = localISO(new Date());
-  const madeBtn = el("button", { class: "btn", type: "button" }, "Made it today");
-  madeBtn.disabled = r.prepared.includes(todayISO);
-  madeBtn.addEventListener("click", async () => {
-    madeBtn.disabled = true;
-    const before = r.prepared.slice();
-    r.prepared = parseDates(r.prepared.concat(todayISO).join(","));
-    try {
-      const d = await api("save", { recipe: toPayload(r) });
-      setRecipes(d.recipes); toast("Added today to the history"); route();
-    } catch (e) { r.prepared = before; madeBtn.disabled = false; toast(errMsg(e)); }
-  });
-  const hist = r.prepared.length ? el("section", { class: "hist" },
-    el("h2", null, "Prepared " + r.prepared.length + (r.prepared.length === 1 ? " time" : " times")),
-    el("ul", { class: "dates" }, r.prepared.slice().reverse().map(x => el("li", null, fmtDate(x))))) : null;
-
-  const delPass = el("input", { class: "input", type: "password", placeholder: "Delete passcode", autocomplete: "off", "aria-label": "Delete passcode" });
-  const delErr = el("div", { class: "fielderr", role: "alert" });
-  const delGo = el("button", { class: "btn danger", type: "submit" }, "Delete recipe");
-  const delCancel = el("button", { class: "btn", type: "button" }, "Cancel");
-  const del = el("button", { class: "btn danger", type: "button" }, "Delete");
-  const delPanel = el("form", {
-    class: "delpanel", hidden: true,
-    onsubmit: async ev => {
-      ev.preventDefault();
-      delErr.textContent = "";
-      if (!delPass.value) { delErr.textContent = "Enter the passcode."; return; }
-      delGo.disabled = true; delGo.textContent = "Deleting…";
+  // owner-only actions
+  let ownerBtns = null;
+  if (owner) {
+    const todayISO = localISO(new Date());
+    const madeBtn = el("button", { class: "btn", type: "button" }, "Made it today");
+    madeBtn.disabled = r.prepared.includes(todayISO);
+    madeBtn.addEventListener("click", async () => {
+      madeBtn.disabled = true;
+      const before = r.prepared.slice();
+      r.prepared = parseDates(r.prepared.concat(todayISO).join(","));
       try {
-        const d = await api("delete", { id: r.id, deletePasscode: delPass.value });
-        setRecipes(d.recipes); toast("Deleted"); location.hash = "#/";
-      } catch (e) {
-        delGo.disabled = false; delGo.textContent = "Delete recipe";
-        delErr.textContent = errMsg(e);
+        const d = await api("save", { recipe: toPayload(r) });
+        setRecipes(d.recipes); toast("Added today to the history"); route();
+      } catch (e) { r.prepared = before; madeBtn.disabled = false; toast(errMsg(e)); }
+    });
+    let armed = false, timer = null;
+    const del = el("button", { class: "btn danger", type: "button" }, "Delete");
+    del.addEventListener("click", async () => {
+      if (!armed) {
+        armed = true; del.textContent = "Tap again to delete";
+        timer = setTimeout(() => { armed = false; del.textContent = "Delete"; }, 4000);
+        return;
       }
-    }
-  },
-    el("p", { class: "hint" }, "Enter the passcode to delete this recipe."),
-    delPass, delErr,
-    el("div", { class: "btnrow tight" }, delGo, delCancel)
-  );
-  del.addEventListener("click", () => { delPanel.hidden = false; del.hidden = true; delPass.focus(); });
-  delCancel.addEventListener("click", () => { delPanel.hidden = true; del.hidden = false; delPass.value = ""; delErr.textContent = ""; });
+      clearTimeout(timer);
+      del.disabled = true; del.textContent = "Deleting…";
+      try { const d = await api("delete", { id: r.id }); setRecipes(d.recipes); toast("Deleted"); location.hash = "#/"; }
+      catch (e) { armed = false; del.disabled = false; del.textContent = "Delete"; toast(errMsg(e)); }
+    });
+    ownerBtns = el("div", { class: "btnrow" },
+      el("a", { class: "btn primary", href: "#/edit/" + encodeURIComponent(r.id) }, "Edit"), madeBtn, del);
+  }
 
-  const facts = [];
-  if (r.prep) facts.push(el("span", null, "Prep " + fmtMin(r.prep)));
-  if (r.cook) facts.push(el("span", null, "Cook " + fmtMin(r.cook)));
-  if (r.prepared.length) facts.push(el("span", null, "Last prepared " + fmtDate(r.prepared[r.prepared.length - 1])));
-  if (base) facts.push(el("span", { class: "stepper" }, r.unit ? "Makes" : "Serves", minus, num, plus, r.unit ? el("span", null, r.unit) : null));
+  const stats = [];
+  if (r.prep) stats.push(el("div", { class: "stat" }, el("small", null, "Prep"), el("b", null, fmtMin(r.prep))));
+  if (r.cook) stats.push(el("div", { class: "stat" }, el("small", null, "Cook"), el("b", null, fmtMin(r.cook))));
+  if (base) stats.push(el("div", { class: "stat" }, el("small", null, r.unit ? "Makes" : "Serves"),
+    el("div", { class: "stepper" }, minus, num, plus), r.unit ? el("span", { class: "unit" }, r.unit) : null));
 
+  const n = r.prepared.length;
   const node = el("div", { class: "wrap detail" },
-    el("a", { class: "back", href: "#/" }, "Back to recipes"),
+    el("div", { class: "dtop" }, el("a", { class: "backc", href: "#/", "aria-label": "Back to recipes" }, "←"), favBtn),
+    favPanel,
+    r.photos.length > 0 && el("div", { class: "gallery" }, r.photos.map(pid =>
+      el("a", { href: photoUrl(pid, 2000), target: "_blank", rel: "noopener" }, el("img", { src: photoUrl(pid, 900), alt: "Photo of " + r.title, loading: "lazy" })))),
     el("h1", null, r.title),
-    facts.length > 0 && el("div", { class: "facts" }, facts),
-    r.tags.length > 0 && el("div", { class: "tags" }, r.tags.map(t => el("span", { class: "tag", style: "--h:" + hue(t) }, t))),
-    r.photos.length > 0 && el("div", { class: "gallery" }, r.photos.map(id =>
-      el("a", { href: photoUrl(id, 2000), target: "_blank", rel: "noopener" }, el("img", { src: photoUrl(id, 900), alt: "Photo of " + r.title, loading: "lazy" })))),
-    el("div", { class: "cols" },
-      el("section", null, el("h2", null, "Ingredients"),
-        r.ingredients.length ? ing : el("p", { class: "hint" }, "No ingredients listed.")),
-      el("section", null, el("h2", null, "Method"),
-        r.steps.length ? el("div", null, groupLines(r.steps).map(g => el("div", null,
-          g.title && el("h3", { class: "subhead" }, g.title),
-          g.items.length ? el("ol", { class: "steps" }, g.items.map(s => el("li", null, s))) : null))) : el("p", { class: "hint" }, "No steps listed."))
-    ),
-    r.basedOn.length > 0 && el("section", { class: "hist" },
+    r.tags.length > 0 && el("div", { class: "tags", style: "margin-top:8px" }, r.tags.map(t => el("span", { class: "tag", style: "--h:" + hue(t) }, t))),
+    n > 0 && el("div", { class: "lastmade" }, "Last made " + fmtDate(r.prepared[n - 1]) + " · made " + (n === 1 ? "once" : n + " times")),
+    stats.length > 0 && el("div", { class: "stats" }, stats),
+    el("section", { class: "card2" }, el("h2", null, "Ingredients"),
+      r.ingredients.length ? ing : el("p", { class: "hint" }, "No ingredients listed.")),
+    el("section", { class: "card2" }, el("h2", null, "Method"),
+      r.steps.length ? el("div", null, groupLines(r.steps).map(g => el("div", null,
+        g.title && el("h3", { class: "subhead" }, g.title),
+        g.items.length ? el("ol", { class: "steps" }, g.items.map(s => el("li", null, el("span", null, s)))) : null))) : el("p", { class: "hint" }, "No steps listed.")),
+    r.basedOn.length > 0 && el("section", { class: "card2" },
       el("h2", null, "Based on"),
       el("ul", { class: "links" }, r.basedOn.map(x => { const u = linkOf(x);
         return el("li", null, u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, x) : x); }))),
-    hist,
-    r.notes && el("div", { class: "notes" }, r.notes),
-    r.addedBy && el("p", { class: "credit" }, "Added by " + r.addedBy),
-    r.favs.length > 0 && el("p", { class: "credit" }, "Favorite of " + r.favs.join(", ")),
-    el("div", { class: "btnrow" },
-      el("a", { class: "btn primary", href: "#/edit/" + encodeURIComponent(r.id), style: "text-decoration:none" }, "Edit"),
-      favBtn, madeBtn, del),
-    favPanel,
-    delPanel
+    n > 1 && el("section", { class: "card2" },
+      el("h2", null, "Made " + n + " times"),
+      el("ul", { class: "dates" }, r.prepared.slice().reverse().map(x => el("li", null, fmtDate(x))))),
+    r.notes && el("div", { class: "notes" }, el("b", null, "Notes"), r.notes),
+    r.addedBy && el("p", { class: "credit" }, "Added by " + r.addedBy + (r.favs.length > 0 ? " · Favorite of " + r.favs.join(", ") : "")),
+    !r.addedBy && r.favs.length > 0 && el("p", { class: "credit" }, "Favorite of " + r.favs.join(", ")),
+    ownerBtns
   );
   paintIng();
   return node;
@@ -691,7 +732,7 @@ function viewDetail(id) {
 
 function viewForm(r) {
   const isNew = !r;
-  const d = r || { id: "", title: "", tags: [], servings: 0, unit: "", prep: 0, cook: 0, prepared: [], photos: [], basedOn: [], ingredients: [], steps: [], notes: "", addedBy: store.get(LS.name) || "" };
+  const d = r || { id: "", title: "", tags: [], servings: 0, unit: "", prep: 0, cook: 0, prepared: [], photos: [], basedOn: [], meal: [], mood: [], ingredients: [], steps: [], notes: "", addedBy: store.get(LS.name) || "" };
 
   const title = el("input", { class: "input", type: "text", value: d.title, maxlength: "200", autocomplete: "off", id: "f-title" });
   const titleErr = el("div", { class: "fielderr", role: "alert" });
@@ -765,6 +806,18 @@ function viewForm(r) {
       tags.value = cur.join(", ");
     } }, "+ " + t)));
 
+  function toggles(options, chosen) {
+    const box = el("div", { class: "chips wrapchips" });
+    function paint() {
+      box.replaceChildren(...options.map(v => el("button", { class: "chip", type: "button", style: "--h:" + hue(v), "aria-pressed": String(chosen.includes(v)),
+        onclick: () => { const i = chosen.indexOf(v); if (i < 0) chosen.push(v); else chosen.splice(i, 1); paint(); } }, cap(v))));
+    }
+    paint();
+    return box;
+  }
+  const meals = (d.meal || []).map(x => x.toLowerCase()), moods = (d.mood || []).map(x => x.toLowerCase());
+  const mealBox = toggles(MEALS, meals), moodBox = toggles(MOODS, moods);
+
   const save = el("button", { class: "btn primary", type: "submit" }, isNew ? "Save recipe" : "Save changes");
   const form = el("form", {
     class: "wrap form",
@@ -772,16 +825,15 @@ function viewForm(r) {
       ev.preventDefault();
       titleErr.textContent = ""; whoErr.textContent = "";
       if (!title.value.trim()) { titleErr.textContent = "Add a title."; title.focus(); return; }
-      if (!who.value.trim()) { whoErr.textContent = "Enter a name."; who.focus(); return; }
       if (photos.some(p => p.state === "uploading")) { toast("Wait for the photos to finish uploading."); return; }
-      store.set(LS.name, who.value.trim());
+      if (who.value.trim()) store.set(LS.name, who.value.trim());
       const rec = {
         id: d.id, title: title.value.trim(), tags: parseTags(tags.value),
         servings: toInt(serv.value), unit: toInt(serv.value) ? unit.value.trim() : "", prep: toInt(prep.value), cook: toInt(cook.value),
         prepared: parseDates(dates.concat(isoDate(prepared.value) ? prepared.value : "").join(",")),
         photos: photos.filter(p => p.id).map(p => p.id),
         ingredients: lines(ing.value), steps: lines(steps.value), basedOn: lines(basedOn.value), notes: notes.value.trim(),
-        addedBy: who.value.trim(), favs: d.favs || []
+        addedBy: who.value.trim(), favs: d.favs || [], meal: meals.slice(), mood: moods.slice()
       };
       save.disabled = true; save.textContent = "Saving…";
       try {
@@ -823,11 +875,189 @@ function viewForm(r) {
       el("div", { class: "hint" }, "One step per line. Add subheadings the same way, like “Caramel:”.")),
     el("div", { class: "field" }, el("label", { for: "f-based" }, "Based on"), basedOn,
       el("div", { class: "hint" }, "Paste a link if you used one. One per line.")),
+    el("div", { class: "field" }, el("label", null, "Meal"), mealBox, el("div", { class: "hint" }, "Used by the spin. Leave empty and it guesses from the title and tags.")),
+    el("div", { class: "field" }, el("label", null, "Mood"), moodBox),
     el("div", { class: "field" }, el("label", { for: "f-notes" }, "Notes"), notes),
-    el("div", { class: "field" }, el("label", { for: "f-who" }, "Added by"), who, whoErr),
+    el("div", { class: "field" }, el("label", { for: "f-who" }, "Added by (optional)"), who, whoErr),
     el("div", { class: "btnrow" }, save)
   );
   return form;
+}
+
+/* ---------- owner login ---------- */
+function viewOwner() {
+  const back = el("a", { class: "backc", href: "#/", "aria-label": "Back to recipes" }, "←");
+  if (isOwner()) {
+    return el("div", { class: "gate" }, back,
+      el("h1", null, "You’re logged in"),
+      el("p", { class: "lead" }, "You can add, edit and delete recipes on this device."),
+      el("button", { class: "btn primary wide", type: "button", onclick: () => { ownerLogout(); location.hash = "#/"; route(); } }, "Log out"));
+  }
+  const pw = el("input", { class: "input", type: "password", placeholder: "Passcode", autocomplete: "current-password", "aria-label": "Owner passcode" });
+  const err = el("p", { class: "err", role: "alert" });
+  const btn = el("button", { class: "btn primary wide", type: "submit" }, "Log in");
+  return el("form", {
+    class: "gate",
+    onsubmit: async ev => {
+      ev.preventDefault();
+      err.textContent = "";
+      const code = pw.value.trim();
+      if (!code) { err.textContent = "Enter the passcode."; return; }
+      btn.disabled = true; btn.textContent = "Checking…";
+      store.set(LS.owner, code);
+      try {
+        await api("checkOwner");
+        toast("Welcome back"); location.hash = "#/";
+      } catch (e) {
+        store.del(LS.owner);
+        btn.disabled = false; btn.textContent = "Log in";
+        err.textContent = e.message === "not_owner" ? "That passcode isn’t right." : errMsg(e);
+      }
+    }
+  },
+    back,
+    el("h1", null, "Owner login"),
+    el("p", { class: "lead" }, "Only the owner can add or change recipes."),
+    pw, err, btn,
+    el("p", { class: "note" }, "You stay logged in on this device until you log out.")
+  );
+}
+
+/* ---------- spin: guess meal and mood, pick a random recipe ---------- */
+const MEALS = ["breakfast", "lunch", "dinner", "snack", "dessert"];
+const MOODS = ["cozy", "fresh", "spicy", "sweet", "quick"];
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function defaultMeal() { const h = new Date().getHours(); return h < 11 ? "breakfast" : h < 15 ? "lunch" : h < 17 ? "snack" : "dinner"; }
+
+function inferMeals(r) {
+  const out = new Set();
+  const tt = (r.title + " " + r.tags.join(" ")).toLowerCase().replace(/pancake/g, "flapjack");
+  r.tags.forEach(t => { const k = t.toLowerCase(); if (MEALS.includes(k)) out.add(k); });
+  const dessert = /cake|cookie|brownie|\bpie\b|tart\b|pudding|ice cream|dessert|chocolate|crumble|cheesecake|mousse|kueh|pastry|muffin|biscuit|fudge|candy|caramel|sweet/.test(tt);
+  const breakfast = /pancake|waffle|oat|porridge|breakfast|\begg|omelet|omelette|granola|toast|crepe|smoothie|brunch/.test(tt);
+  const snack = /snack|popcorn|\bbao\b|\bdip\b|cookie|biscuit|crackers|kueh|bite|roll\b/.test(tt);
+  if (dessert) out.add("dessert");
+  if (breakfast) out.add("breakfast");
+  if (snack) out.add("snack");
+  const main = /soup|curry|stew|rendang|noodle|rice|pasta|chicken|beef|pork|fish|salmon|lasagn|casserole|salad|burger|pizza|stir|sushi|steak|dinner|lunch/.test(tt);
+  if (!dessert && !breakfast && !snack) { out.add("lunch"); out.add("dinner"); }
+  else if (main) { out.add("lunch"); out.add("dinner"); }
+  return [...out];
+}
+function inferMoods(r) {
+  const out = new Set();
+  const tt = (r.title + " " + r.tags.join(" ")).toLowerCase().replace(/pancake/g, "flapjack");
+  const all = (tt + " " + r.ingredients.join(" ")).toLowerCase();
+  r.tags.forEach(t => { const k = t.toLowerCase(); if (MOODS.includes(k)) out.add(k); });
+  if (/chil+i|sambal|curry|spicy|kimchi|jalape|cayenne|harissa|sriracha|laksa|tom yum/.test(all)) out.add("spicy");
+  if (/cake|cookie|brownie|pudding|ice cream|dessert|chocolate|cheesecake|mousse|kueh|candy|caramel|sweet|honey|syrup/.test(tt)) out.add("sweet");
+  if (/soup|stew|curry|casserole|\bpie\b|rendang|roast|porridge|lasagn|mac\b|risotto|dumpling|chowder|ramen|congee|bake/.test(tt)) out.add("cozy");
+  if (/salad|sushi|\bcold\b|fresh|cucumber|slaw|poke|summer|gazpacho|wrap/.test(tt)) out.add("fresh");
+  const total = r.prep + r.cook;
+  if ((total > 0 && total <= 30) || /quick|easy|fast/.test(tt)) out.add("quick");
+  return [...out];
+}
+function mealsOf(r) { return r.meal.length > 0 ? r.meal.map(x => x.toLowerCase()) : inferMeals(r); }
+function moodsOf(r) { return r.mood.length > 0 ? r.mood.map(x => x.toLowerCase()) : inferMoods(r); }
+
+function spinPool(meal, mood) {
+  const all = S.recipes;
+  const byMeal = meal ? all.filter(r => mealsOf(r).includes(meal)) : all;
+  const both = mood ? byMeal.filter(r => moodsOf(r).includes(mood)) : byMeal;
+  if (both.length > 0) return { list: both, note: "" };
+  if (mood && byMeal.length > 0) {
+    return { list: byMeal, note: meal ? "No " + mood + " " + meal + " recipes yet, so here’s any " + meal + " recipe." : "" };
+  }
+  if (meal && mood) {
+    const m = all.filter(r => moodsOf(r).includes(mood));
+    if (m.length > 0) return { list: m, note: "Nothing for " + meal + " yet, so here’s something " + mood + "." };
+  }
+  return { list: all, note: (meal || mood) ? "Nothing matched, so here’s a surprise." : "" };
+}
+
+const SVGNS = "http://www.w3.org/2000/svg";
+function wheelSvg() {
+  const colors = ["#FFE2D1", "#FFF0BF", "#DDECD8", "#FBDCE0", "#DCEBF6"];
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("viewBox", "-110 -110 220 220");
+  svg.setAttribute("aria-hidden", "true");
+  const n = 10, R = 104;
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+    const p = document.createElementNS(SVGNS, "path");
+    p.setAttribute("d", "M0 0 L" + (R * Math.cos(a0)).toFixed(2) + " " + (R * Math.sin(a0)).toFixed(2) +
+      " A" + R + " " + R + " 0 0 1 " + (R * Math.cos(a1)).toFixed(2) + " " + (R * Math.sin(a1)).toFixed(2) + " Z");
+    p.setAttribute("fill", colors[i % colors.length]);
+    p.setAttribute("stroke-width", "2");
+    svg.append(p);
+  }
+  return svg;
+}
+
+function viewSpin() {
+  const sp = S.spin;
+  if (sp.meal === null) sp.meal = defaultMeal();
+  const wheel = el("div", { class: "wheel" }, wheelSvg());
+  wheel.style.transform = "rotate(" + sp.rot + "deg)";
+  const go = el("button", { class: "spingo", type: "button", onclick: doSpin }, "SPIN");
+  go.disabled = S.spinBusy;
+  const result = el("div", { "aria-live": "polite" });
+  const mealBox = el("div", { class: "chips wrapchips" });
+  const moodBox = el("div", { class: "chips wrapchips" });
+
+  function paintChips() {
+    const mk = (list, key) => list.map(v => el("button", {
+      class: "chip", type: "button", style: "--h:" + hue(v), "aria-pressed": String(sp[key] === v),
+      onclick: () => { sp[key] = sp[key] === v ? "" : v; paintChips(); }
+    }, cap(v)));
+    mealBox.replaceChildren(...mk(MEALS, "meal"));
+    moodBox.replaceChildren(...mk(MOODS, "mood"));
+  }
+  function paintResult() {
+    const r = sp.pick && S.recipes.find(x => x.id === sp.pick);
+    if (!r) { result.replaceChildren(); return; }
+    const total = r.prep + r.cook;
+    const bits = [];
+    if (r.tags[0]) bits.push(r.tags[0]);
+    if (total) bits.push(fmtMin(total));
+    result.replaceChildren(el("div", { class: "pickcard" },
+      el("small", null, "Your pick"),
+      el("h2", null, r.title),
+      bits.length > 0 && el("div", { class: "rmeta", style: "--h:" + (r.tags[0] ? hue(r.tags[0]) : 20) }, el("i", { class: "dot" }), bits.join(" · ")),
+      sp.note && el("p", { class: "relax" }, sp.note),
+      el("div", { class: "btnrow tight" },
+        el("a", { class: "btn primary", href: "#/r/" + encodeURIComponent(r.id) }, "Open recipe"),
+        el("button", { class: "btn", type: "button", onclick: doSpin }, "Spin again"))));
+  }
+  function doSpin() {
+    if (S.spinBusy) return;
+    if (S.recipes.length === 0) { toast("No recipes to spin yet."); return; }
+    S.spinBusy = true; go.disabled = true; result.replaceChildren();
+    const res = spinPool(sp.meal, sp.mood);
+    let pool = res.list.filter(r => r.id !== sp.last);
+    if (pool.length === 0) pool = res.list;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const finish = () => {
+      S.spinBusy = false; sp.pick = pick.id; sp.last = pick.id; sp.note = res.note;
+      if (currentView === "spin") route();
+    };
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { finish(); return; }
+    sp.rot += 1440 + Math.floor(Math.random() * 360);
+    wheel.style.transition = "transform 3.2s cubic-bezier(.15,.7,.1,1)";
+    wheel.style.transform = "rotate(" + sp.rot + "deg)";
+    setTimeout(finish, 3300);
+  }
+  paintChips(); paintResult();
+  return el("div", { class: "spinpage" },
+    el("div", { style: "text-align:left" }, el("a", { class: "backc", href: "#/", "aria-label": "Back to recipes" }, "←")),
+    el("h1", null, "What shall I cook?"),
+    el("p", { class: "lead" }, "Pick a meal and a mood, then spin."),
+    el("div", { class: "lbl" }, "Meal"), mealBox,
+    el("div", { class: "lbl" }, "Mood"), moodBox,
+    el("div", { class: "wheelwrap" }, el("div", { class: "pointer" }), wheel, go),
+    result
+  );
 }
 
 /* ---------- routing ---------- */
@@ -835,9 +1065,15 @@ function route() {
   if (!apiUrl()) return show(viewGate(), "gate");
   const parts = location.hash.replace(/^#\/?/, "").split("/");
   const a = parts[0], b = parts[1] ? decodeURIComponent(parts[1]) : "";
+  if (a === "owner") return show(viewOwner(), "owner");
+  if (a === "spin") return show(viewSpin(), "spin");
   if (a === "r" && b) return show(viewDetail(b), "detail");
-  if (a === "new") return show(viewForm(null), "form");
+  if (a === "new") {
+    if (!isOwner()) { location.hash = "#/"; return; }
+    return show(viewForm(null), "form");
+  }
   if (a === "edit" && b) {
+    if (!isOwner()) { location.hash = "#/r/" + encodeURIComponent(b); return; }
     const r = S.recipes.find(x => x.id === b);
     return r ? show(viewForm(r), "form") : show(viewMissing(), "detail");
   }
